@@ -1,0 +1,163 @@
+/* Global styles for the carousel presentation */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+}
+
+main.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Track holds all slides side by side */
+/*
+ * The carousel track lines up all slides horizontally.  We don’t set an
+ * explicit width here; the width will be the sum of its children, each of
+ * which flexes to the full width of the container.  The transition makes
+ * sliding smooth.
+ */
+.carousel-track {
+  /*
+   * The carousel track contains all of the slides.  We no longer
+   * translate this element; instead, individual slides are shown or
+   * hidden via the `.active` class.  The track simply occupies the
+   * full available space.
+   */
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+/* Each card occupies the full viewport width */
+/*
+ * Each slide (card) stretches to fill the full width of the carousel
+ * container.  We use flex-basis 100% instead of 100vw so that the
+ * slide width adapts to the container’s size rather than the viewport.
+ */
+/* Hide all cards by default.  The `.active` class will make the
+ * current slide visible.  Cards still use flexbox when shown. */
+.card {
+  display: none;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* When a slide is active, display it as a flex container */
+.card.active {
+  display: flex;
+}
+
+/* Image container */
+.card-image {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 1rem;
+}
+
+.card-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Content container */
+.card-content {
+  max-width: 720px;
+  text-align: left;
+}
+
+.card-content h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+
+.card-content p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.card-content ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.card-content ul li {
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+
+/* Footer for final slide */
+.contact-info {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Navigation buttons */
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.4);
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  z-index: 10;
+  transition: background-color 0.3s;
+}
+
+.nav-button:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.nav-button.prev {
+  left: 1rem;
+}
+
+.nav-button.next {
+  right: 1rem;
+}
+
+/* Responsive layout for wider screens */
+@media (min-width: 768px) {
+  .card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-image {
+    width: 40%;
+    max-width: none;
+    margin: 0 2rem 0 0;
+  }
+  .card-content {
+    width: 60%;
+  }
+  .card-content h2 {
+    font-size: 2.2rem;
+  }
+  .card-content p,
+  .card-content ul li {
+    font-size: 1.1rem;
+  }
+}
